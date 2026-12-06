@@ -4,6 +4,25 @@ This roadmap orders the work that takes rolegraph from today's scaffold, which i
 
 It is groundwork for [PRD structure, ticket template & backlog slicing](https://github.com/tyey/rolegraph/issues/38) and does not replace it. That ticket decides the PRD, the ticket template and the final slicing. The slices below are drafts it can reshape, and none of them is an issue yet. Their ids (`M3.2`) are placeholders until they become issues.
 
+## Confidence
+
+How settled each milestone is, and what would make parts of it change. **High** means merged ADRs pin the slice down and no open ticket blocks it. **Medium** means the rules are settled, but an open ticket or a design gap could change some slices. **Low** means some slices will have to be redone once open questions are answered.
+
+| Milestone | Confidence | Can start | What may be redone, and why |
+|---|---|---|---|
+| M0 CI & merge gates | High | Now | Nothing expected. Each slice only names a few things itself: the `./check` mode flags and the CODEOWNERS paths. |
+| M1 Factory | Medium | After M0 | M1.2 `/implement-ticket` follows #38's ticket template, which is blocked by #37. M1.4's "backlog order" is #38's to define. M1.6 waits for #35. M1.1, M1.3 and most of M1.5 are high. |
+| M2 Walking skeleton | High for backend (M2.1–M2.5), medium for frontend (M2.6–M2.9) | After M1, or after M0 if built by hand | The frontend slices follow the AGENTS.md conventions that #35 decides. The builder is decided at M1.7. |
+| M3 Lists & Roles | Medium | After M2 | #38 may merge each API and UI pair into one vertical slice (ADR 0005). |
+| M4 Companies, Agencies & People | Low | After M3 | #13 didn't design where Companies and Agencies are edited. How a create returns similar-name suggestions isn't decided. Plus the slicing caveat of M3. |
+| M5 Processes & Timelines | Medium | After M4 | The backend rules are settled in `CONTEXT.md`. The UI has two gaps: how a Process is created, and what happens to Feedback from a removed Participant. Plus the slicing caveat of M3. |
+| M6 Documents | High | After M5 | Nothing expected. |
+| M7 Search | Medium | After M5 | The fields the index covers aren't chosen. |
+| M8 Backups, Restore, Graph export & Demo data | High for backend, low for M8.5 | After M6 and M7 | #13 didn't design where Backup, Restore and the list of Backups live in the UI. |
+| M9 MCP server | High | After M7 | Nothing expected. |
+| M10 v1 release | Medium | After M8 and M9 | The docs follow #35's split and #37's name. |
+| M11 v2 Onboarding | Medium | After M10 | The skill is settled in ADR 0019, but its LinkedIn limits may change after the test run (M11.3). `docs/onboarding.md` follows #35 and #37. |
+
 ## How to read a slice
 
 Each slice is one PR's worth of work and is written like this:
