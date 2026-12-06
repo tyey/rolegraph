@@ -1,5 +1,7 @@
 # The factory has its own GitHub user; a ruleset and CODEOWNERS guard `main`
 
+> Amended by ADR 0020: `**/AGENTS.md` and `**/CLAUDE.md` join the risk globs.
+
 ADRs 0015 and 0016 had both factory loops act as the developer's own GitHub user. That left GitHub unable to tell the factory from the human: any bypass the human had, the factory had too, and the risk classes were enforced only by a script and by hooks, which fail open. The factory now has **its own GitHub account**, which lets GitHub enforce the gates itself.
 
 **The factory user.**
